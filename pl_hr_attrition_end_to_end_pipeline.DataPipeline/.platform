@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pl_hr_attrition_end_to_end_pipeline"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "aa52e6d7-ba79-a139-44d1-3e2248dc8809"
+  }
+}

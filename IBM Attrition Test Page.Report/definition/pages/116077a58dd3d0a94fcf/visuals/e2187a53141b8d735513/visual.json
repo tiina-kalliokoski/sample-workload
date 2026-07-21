@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "e2187a53141b8d735513",
+  "position": {
+    "x": 764.64379947229554,
+    "y": 429.34036939313984,
+    "z": 2000,
+    "height": 270.712401055409,
+    "width": 484.43271767810023,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "silver_employee"
+                    }
+                  },
+                  "Property": "JobRole"
+                }
+              },
+              "queryRef": "silver_employee.JobRole",
+              "nativeQueryRef": "JobRole",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "silver_employee"
+                    }
+                  },
+                  "Property": "Attrition Risk Index"
+                }
+              },
+              "queryRef": "silver_employee.Attrition Risk Index",
+              "nativeQueryRef": "Attrition Risk Index"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "silver_employee"
+                  }
+                },
+                "Property": "Attrition Risk Index"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

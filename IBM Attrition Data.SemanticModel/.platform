@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "IBM Attrition Data"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3ecb5f8e-5816-8671-4344-a51c2c4f2108"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "fa38ab83a18aef445523",
+  "position": {
+    "x": 0.35766637349750852,
+    "y": 260.19319910880938,
+    "z": 8000,
+    "height": 63.333333333333329,
+    "width": 204.44444444444443
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "silver_employee"
+                    }
+                  },
+                  "Property": "TenureGroup"
+                }
+              },
+              "queryRef": "silver_employee.TenureGroup",
+              "nativeQueryRef": "TenureGroup",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "selection": [
+        {
+          "properties": {
+            "selectAllCheckboxEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "62d31301dddfaefae765",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "038e542d56fc5af3a127",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "silver_employee"
+              }
+            },
+            "Property": "TenureGroup"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

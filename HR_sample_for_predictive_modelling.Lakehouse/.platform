@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "HR_sample_for_predictive_modelling"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3f32c31f-f0db-9fac-4a55-a8971e9d0e95"
+  }
+}

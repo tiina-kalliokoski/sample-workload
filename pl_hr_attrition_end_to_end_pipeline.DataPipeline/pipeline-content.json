@@ -1,0 +1,149 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "1038d95a-b1ca-87f4-436e-366dffd12f01",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "load_date": {
+              "value": {
+                "value": "@pipeline().parameters.LoadDate",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "run_timestamp": {
+              "value": "@pipeline().parameters.RunTimestamp",
+              "type": "string"
+            },
+            "environment": {
+              "value": "@pipeline().parameters.Environment",
+              "type": "string"
+            }
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Bronze - Raw data",
+        "dependsOn": []
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "32d1af82-2c00-b572-4af0-b2c2d30dfca5",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "run_timestamp": {
+              "value": "@pipeline().parameters.RunTimestamp",
+              "type": "string"
+            },
+            "environment": {
+              "value": "@pipeline().parameters.Environment",
+              "type": "string"
+            }
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Silver - Clean and Transform",
+        "dependsOn": [
+          {
+            "activity": "Bronze - Raw data",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "8f1211de-e1b5-b53f-4d9f-9beaa90c4070",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "run_timestamp": {
+              "value": "@pipeline().parameters.RunTimestamp",
+              "type": "string"
+            },
+            "environment": {
+              "value": "@pipeline().parameters.Environment",
+              "type": "string"
+            }
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Gold - Aggregate",
+        "dependsOn": [
+          {
+            "activity": "Silver - Clean and Transform",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "PBISemanticModelRefresh",
+        "typeProperties": {
+          "method": "POST",
+          "groupId": "c375d185-909f-45e6-a969-6b5754af74fa",
+          "datasetId": "2c4f2108-a51c-4344-8671-58163ecb5f8e",
+          "commitMode": "Transactional",
+          "waitOnCompletion": true,
+          "operationType": "SemanticModelRefresh"
+        },
+        "externalReferences": {
+          "connection": "ed8ccbb5-c809-4170-a800-c1f2dc4cd73e"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Semantic model refresh",
+        "dependsOn": [
+          {
+            "activity": "Gold - Aggregate",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "LoadDate": {
+        "type": "string",
+        "defaultValue": "2026-07-06"
+      },
+      "RunTimeStamp": {
+        "type": "string",
+        "defaultValue": "2026-07-07T00:00:00Z"
+      },
+      "Environment": {
+        "type": "string",
+        "defaultValue": "DEV"
+      }
+    }
+  }
+}

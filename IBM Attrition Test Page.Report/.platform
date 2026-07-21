@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "IBM Attrition Test Page"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "82371019-117f-80b1-4f6e-42fa11b7d744"
+  }
+}

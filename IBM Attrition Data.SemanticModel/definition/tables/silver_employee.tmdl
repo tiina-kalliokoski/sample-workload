@@ -1,0 +1,489 @@
+table silver_employee
+	lineageTag: a3b5e8a7-22e6-4b64-8b8f-dba7d6cd6c2a
+	sourceLineageTag: [dbo].[silver_employee]
+
+	measure Headcount =
+			
+			COUNTROWS(silver_employee)
+		formatString: 0
+		displayFolder: KPIs
+		lineageTag: 93a7012d-577c-4edf-9ec3-31126037c8a1
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+	measure 'Attrition Count' =
+			
+			SUM(silver_employee[AttritionFlag])
+		formatString: 0
+		displayFolder: KPIs
+		lineageTag: fb3bdc2e-1a1b-4526-b75e-f523fc7c71b3
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+	measure 'Attrition Rate' =
+			
+			DIVIDE(
+			    [Attrition Count],
+			    [Headcount]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: KPIs
+		lineageTag: 003c7149-7775-4bdc-8ac0-e46326912d3e
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		changedProperty = DisplayFolder
+
+	measure 'Average Salary' =
+			
+			AVERAGE(silver_employee[MonthlyIncome])
+		displayFolder: KPIs
+		lineageTag: 15512783-76b9-48a1-98ed-4385efa43019
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Tenure' =
+			
+			AVERAGE(silver_employee[YearsAtCompany])
+		displayFolder: KPIs
+		lineageTag: 0de5e5d3-0434-4746-8cb7-02bdb0341e2d
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Attrition Risk Index' =
+			
+			DIVIDE(
+			    [Attrition Rate],
+			    CALCULATE(
+			        [Attrition Rate],
+			        ALL(silver_employee)
+			    )
+			)
+		displayFolder: KPIs
+		lineageTag: 01df26e3-2d60-465b-83b1-b081a1f6e49d
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: 22c5db9e-1cff-48a7-9eb8-e16f6e491ae2
+		sourceLineageTag: Age
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column Attrition
+		dataType: string
+		lineageTag: 8abd721d-f49e-4418-b7f1-6be4b2c1406c
+		sourceLineageTag: Attrition
+		summarizeBy: none
+		sourceColumn: Attrition
+
+		annotation SummarizationSetBy = Automatic
+
+	column BusinessTravel
+		dataType: string
+		lineageTag: 37e9c332-d878-4d62-9400-c997d9c01b5e
+		sourceLineageTag: BusinessTravel
+		summarizeBy: none
+		sourceColumn: BusinessTravel
+
+		annotation SummarizationSetBy = Automatic
+
+	column DailyRate
+		dataType: int64
+		formatString: 0
+		lineageTag: f59e3937-2e9e-4325-9ee7-23b12271bf88
+		sourceLineageTag: DailyRate
+		summarizeBy: sum
+		sourceColumn: DailyRate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: ac63a7e0-cb5b-44fd-b384-98c2b168271d
+		sourceLineageTag: Department
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column DistanceFromHome
+		dataType: int64
+		formatString: 0
+		lineageTag: daccd6b1-d1ce-4419-ae35-857bab81cdc3
+		sourceLineageTag: DistanceFromHome
+		summarizeBy: sum
+		sourceColumn: DistanceFromHome
+
+		annotation SummarizationSetBy = Automatic
+
+	column Education
+		dataType: int64
+		formatString: 0
+		lineageTag: 562123e6-b2f8-462f-a987-c9eef1f7fec3
+		sourceLineageTag: Education
+		summarizeBy: sum
+		sourceColumn: Education
+
+		annotation SummarizationSetBy = Automatic
+
+	column EducationField
+		dataType: string
+		lineageTag: 50c7becd-b82a-4f5c-8d17-171d46af07b4
+		sourceLineageTag: EducationField
+		summarizeBy: none
+		sourceColumn: EducationField
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeCount
+		dataType: int64
+		formatString: 0
+		lineageTag: d1f9ec4c-1c5e-423e-95dd-667fe66878dc
+		sourceLineageTag: EmployeeCount
+		summarizeBy: sum
+		sourceColumn: EmployeeCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 12e44d51-f8fd-4067-a4eb-3f92002d130c
+		sourceLineageTag: EmployeeNumber
+		summarizeBy: sum
+		sourceColumn: EmployeeNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnvironmentSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: 23fa7686-922e-4a3b-881c-6e5bb7deafed
+		sourceLineageTag: EnvironmentSatisfaction
+		summarizeBy: sum
+		sourceColumn: EnvironmentSatisfaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 944a5561-4275-4e87-b827-cb050c6914bb
+		sourceLineageTag: Gender
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column HourlyRate
+		dataType: int64
+		formatString: 0
+		lineageTag: ba439006-63ec-4e6e-806b-ace006374c75
+		sourceLineageTag: HourlyRate
+		summarizeBy: sum
+		sourceColumn: HourlyRate
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobInvolvement
+		dataType: int64
+		formatString: 0
+		lineageTag: cd35e306-26e7-4b15-8dd4-0f13f2ad1300
+		sourceLineageTag: JobInvolvement
+		summarizeBy: sum
+		sourceColumn: JobInvolvement
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 453c12a4-cca3-47f4-8954-846b4c910b91
+		sourceLineageTag: JobLevel
+		summarizeBy: sum
+		sourceColumn: JobLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobRole
+		dataType: string
+		lineageTag: 80e59cbf-c515-49ab-ba86-6edde74573e7
+		sourceLineageTag: JobRole
+		summarizeBy: none
+		sourceColumn: JobRole
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: a58a3727-ccb1-430c-b37f-29e4097f02b8
+		sourceLineageTag: JobSatisfaction
+		summarizeBy: sum
+		sourceColumn: JobSatisfaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaritalStatus
+		dataType: string
+		lineageTag: 97129dda-64f3-4bb0-8645-bc3eaddf3e44
+		sourceLineageTag: MaritalStatus
+		summarizeBy: none
+		sourceColumn: MaritalStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthlyIncome
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e502ab5-f8e4-4974-9074-8a6f6a64981e
+		sourceLineageTag: MonthlyIncome
+		summarizeBy: sum
+		sourceColumn: MonthlyIncome
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthlyRate
+		dataType: int64
+		formatString: 0
+		lineageTag: 28856861-5d18-41bf-9221-2666d54a49a2
+		sourceLineageTag: MonthlyRate
+		summarizeBy: sum
+		sourceColumn: MonthlyRate
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumCompaniesWorked
+		dataType: int64
+		formatString: 0
+		lineageTag: 54708b22-dc4f-4aa0-bf2c-d910180d173a
+		sourceLineageTag: NumCompaniesWorked
+		summarizeBy: sum
+		sourceColumn: NumCompaniesWorked
+
+		annotation SummarizationSetBy = Automatic
+
+	column Over18
+		dataType: string
+		lineageTag: de938f36-8021-4abe-995e-3c2ad5b3d9bc
+		sourceLineageTag: Over18
+		summarizeBy: none
+		sourceColumn: Over18
+
+		annotation SummarizationSetBy = Automatic
+
+	column OverTime
+		dataType: string
+		lineageTag: cc86cc81-cc2f-48bf-aff6-8ecf59f51a91
+		sourceLineageTag: OverTime
+		summarizeBy: none
+		sourceColumn: OverTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column PercentSalaryHike
+		dataType: int64
+		formatString: 0
+		lineageTag: 547893da-a41c-4ef6-99f6-25f308040a11
+		sourceLineageTag: PercentSalaryHike
+		summarizeBy: sum
+		sourceColumn: PercentSalaryHike
+
+		annotation SummarizationSetBy = Automatic
+
+	column PerformanceRating
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a3e5565-a368-4597-8c65-bae0e141295a
+		sourceLineageTag: PerformanceRating
+		summarizeBy: sum
+		sourceColumn: PerformanceRating
+
+		annotation SummarizationSetBy = Automatic
+
+	column RelationshipSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: 58cd5935-19a0-43ad-ab20-de31a5e5becc
+		sourceLineageTag: RelationshipSatisfaction
+		summarizeBy: sum
+		sourceColumn: RelationshipSatisfaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column StandardHours
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ce52047-ec9c-496d-8c12-3768cf13e978
+		sourceLineageTag: StandardHours
+		summarizeBy: sum
+		sourceColumn: StandardHours
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockOptionLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e20ee98-16b4-4b89-af6c-aeb811f96f86
+		sourceLineageTag: StockOptionLevel
+		summarizeBy: sum
+		sourceColumn: StockOptionLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalWorkingYears
+		dataType: int64
+		formatString: 0
+		lineageTag: d161eadc-1074-4380-bf6f-f2bb879d30af
+		sourceLineageTag: TotalWorkingYears
+		summarizeBy: sum
+		sourceColumn: TotalWorkingYears
+
+		annotation SummarizationSetBy = Automatic
+
+	column TrainingTimesLastYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 38dfdf82-27d8-4837-b3b8-3949270c0349
+		sourceLineageTag: TrainingTimesLastYear
+		summarizeBy: sum
+		sourceColumn: TrainingTimesLastYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkLifeBalance
+		dataType: int64
+		formatString: 0
+		lineageTag: a64c0a6c-3f6f-4aee-8f7b-fd1d77bd7fa7
+		sourceLineageTag: WorkLifeBalance
+		summarizeBy: sum
+		sourceColumn: WorkLifeBalance
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearsAtCompany
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f204e80-fa0f-46ab-9103-7b6fe3c7ea88
+		sourceLineageTag: YearsAtCompany
+		summarizeBy: sum
+		sourceColumn: YearsAtCompany
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearsInCurrentRole
+		dataType: int64
+		formatString: 0
+		lineageTag: f1d65865-1560-4b9e-9586-eaf820133ad1
+		sourceLineageTag: YearsInCurrentRole
+		summarizeBy: sum
+		sourceColumn: YearsInCurrentRole
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearsSinceLastPromotion
+		dataType: int64
+		formatString: 0
+		lineageTag: a89ee406-151b-4af8-9196-e19fe8741cab
+		sourceLineageTag: YearsSinceLastPromotion
+		summarizeBy: sum
+		sourceColumn: YearsSinceLastPromotion
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearsWithCurrManager
+		dataType: int64
+		formatString: 0
+		lineageTag: 504bc841-c1d7-4713-9b03-e7ae939a5f44
+		sourceLineageTag: YearsWithCurrManager
+		summarizeBy: sum
+		sourceColumn: YearsWithCurrManager
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoadDateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: dd1e9ba6-36f5-43d2-a4f6-12db795dcecb
+		sourceLineageTag: LoadDateTime
+		summarizeBy: none
+		sourceColumn: LoadDateTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column AttritionFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a3649b3-5673-44f5-aa44-71e0c3396355
+		sourceLineageTag: AttritionFlag
+		summarizeBy: sum
+		sourceColumn: AttritionFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalaryBand
+		dataType: string
+		lineageTag: 4a605560-f837-4d9f-b076-3550700f32ba
+		sourceLineageTag: SalaryBand
+		summarizeBy: none
+		sourceColumn: SalaryBand
+
+		annotation SummarizationSetBy = Automatic
+
+	column TenureGroup
+		dataType: string
+		lineageTag: d311e265-0ce4-46a9-bbd7-f47b862d484e
+		sourceLineageTag: TenureGroup
+		summarizeBy: none
+		sourceColumn: TenureGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeGroup
+		dataType: string
+		lineageTag: 1b7c52bb-c838-46ed-b390-6da4022948bd
+		sourceLineageTag: AgeGroup
+		summarizeBy: none
+		sourceColumn: AgeGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column OvertimeFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 2dfd1e10-0113-4be7-8c53-fed96131adb5
+		sourceLineageTag: OvertimeFlag
+		summarizeBy: sum
+		sourceColumn: OvertimeFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition silver_employee = entity
+		mode: directLake
+		source
+			entityName: silver_employee
+			schemaName: dbo
+			expressionSource: 'DirectLake - DemoLakehouse'
+
